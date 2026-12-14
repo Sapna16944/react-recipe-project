@@ -2,6 +2,7 @@ import React from "react";
 import RecipeCard from "../components/RecipeCard";
 import { useEffect, useState } from "react";
 import axios from "axios";
+import useLoading from "../hooks/useLoading";
 
 // const dummyRecipes = [
 //   {
@@ -69,12 +70,14 @@ import axios from "axios";
 function Home() {
   const [recipes, setRecipes] = useState([]);
   const [total, setTotal] = useState(0);
-  const [loading, setLoading] = useState(true);
+  
+  const {loading, startLoading, stopLoading}=useLoading("");
+
   const [errorMsg, setErrorMsg] = useState("");
   const [searchQuery, setSearchQuery] = useState("");
 
   async function fetchRecipes(skipCount, query) {
-    setLoading(true);
+    startLoading(true);
     try {
       let url = `https://dummyjson.com/recipes?limit=12&skip=${skipCount}`;
       if (query) {
@@ -89,7 +92,7 @@ function Home() {
     } catch (error) {
       setErrorMsg("Please try again later.");
     }
-    setLoading(false);
+    stopLoading(false);
   }
 
   useEffect(() => {
